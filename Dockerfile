@@ -7,7 +7,7 @@
 #   - runs as an unprivileged user (uid 65532)    -> an exploit doesn't start as root
 
 # ---------- stage 1: build ----------
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.10.0-eclipse-temurin-27 AS build
 ARG SERVICE
 ARG AI_AGENT_VERSION=3.7.10
 WORKDIR /src
