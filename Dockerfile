@@ -20,6 +20,7 @@ COPY services/vitals-processor/pom.xml services/vitals-processor/
 COPY services/alert-service/pom.xml services/alert-service/
 COPY services/audit-archiver/pom.xml services/audit-archiver/
 COPY services/device-simulator/pom.xml services/device-simulator/
+COPY services/patient-service/pom.xml services/patient-service/
 RUN mvn -B -q -pl services/${SERVICE} -am dependency:go-offline || true
 
 COPY services services

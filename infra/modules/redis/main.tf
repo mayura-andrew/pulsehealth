@@ -16,6 +16,10 @@ variable "high_availability" {
   type    = bool
   default = true
 }
+variable "private" {
+  type    = bool
+  default = false
+}
 variable "principals" {
   type        = map(string)
   description = "name => object (principal) id allowed to use the database"
@@ -34,8 +38,9 @@ resource "azapi_resource" "cluster" {
       name = var.sku
     }
     properties = {
-      minimumTlsVersion = "1.2"
-      highAvailability  = var.high_availability ? "Enabled" : "Disabled"
+      minimumTlsVersion   = "1.2"
+      highAvailability    = var.high_availability ? "Enabled" : "Disabled"
+      publicNetworkAccess = var.private ? "Disabled" : "Enabled"
     }
   }
 

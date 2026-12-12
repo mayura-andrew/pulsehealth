@@ -133,7 +133,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        service: [vitals-processor, alert-service, audit-archiver, device-simulator]
+        service: [vitals-processor, alert-service, audit-archiver, device-simulator, patient-service]
     steps:
       - uses: actions/checkout@v4
       - name: Docker build (tag = commit SHA)

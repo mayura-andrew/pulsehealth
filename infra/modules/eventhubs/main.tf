@@ -55,13 +55,10 @@ resource "azurerm_eventhub_namespace" "this" {
     public_network_access_enabled  = true
     trusted_service_access_enabled = true
 
-    dynamic "ip_rule" {
-      for_each = var.allowed_ip_ranges
-      content {
-        ip_mask = ip_rule.value
-        action  = "Allow"
-      }
-    }
+    ip_rule = [for ip in var.allowed_ip_ranges : {
+      ip_mask = ip
+      action  = "Allow"
+    }]
   }
 }
 

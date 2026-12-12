@@ -31,6 +31,7 @@
     <module>services/alert-service</module>
     <module>services/audit-archiver</module>
     <module>services/device-simulator</module>
+    <module>services/patient-service</module>
   </modules>
 
   <properties>

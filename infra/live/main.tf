@@ -26,7 +26,7 @@ locals {
   is_primary = var.role == "primary"
   tags       = merge(var.tags, { env = var.env, region = var.location, role = var.role })
 
-  services = ["vitals-processor", "alert-service", "audit-archiver", "device-simulator"]
+  services = ["vitals-processor", "alert-service", "audit-archiver", "device-simulator", "patient-service"]
 
   cosmos_account_id = local.is_primary ? module.cosmos[0].account_id : var.shared_cosmos_account_id
   cosmos_endpoint   = local.is_primary ? module.cosmos[0].endpoint : var.shared_cosmos_endpoint
@@ -116,6 +116,7 @@ module "redis" {
   resource_group_id = azurerm_resource_group.this.id
   sku               = var.redis_sku
   high_availability = var.redis_high_availability
+  private           = var.private_endpoints_enabled
   principals = {
     processor = module.identity.principal_ids["vitals-processor"]
     alerts    = module.identity.principal_ids["alert-service"]
@@ -255,6 +256,7 @@ module "alerting" {
   servicebus_namespace_id = module.servicebus.namespace_id
   eventhubs_namespace_id  = module.eventhubs.namespace_id
   processor_app_id        = module.container_apps.app_ids["vitals-processor"]
+  enable_cosmos_alerts    = local.is_primary
   cosmos_account_id       = local.is_primary ? local.cosmos_account_id : ""
   tags                    = local.tags
 }

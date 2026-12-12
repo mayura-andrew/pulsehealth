@@ -1,0 +1,31 @@
+# patient-service configuration.
+server:
+  port: ${PORT:8085}
+
+spring:
+  application:
+    name: patient-service
+  threads:
+    virtual:
+      enabled: true
+
+pulse:
+  sim-devices: ${SIM_DEVICES:50}
+  finops:
+    cost-center: ${FINOPS_COST_CENTER:PulseHealth-Clinical}
+    monthly-budget-usd: ${FINOPS_MONTHLY_BUDGET_USD:103.81}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+
+logging:
+  level:
+    lk.ousl.pulsehealth: INFO

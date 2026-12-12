@@ -24,8 +24,10 @@ health() { # url, tries
 }
 
 echo "== Consumers: rolling update =="
-for svc in vitals-processor audit-archiver device-simulator; do
+for svc in vitals-processor audit-archiver device-simulator patient-service; do
   app="ca-${PREFIX}-${svc}"
+  app="${app:0:32}"
+  app="${app%-}"
   if az containerapp show -g "$RG" -n "$app" -o none 2>/dev/null; then
     az containerapp update -g "$RG" -n "$app" --image "${REGISTRY}/${svc}:${TAG}" \
       --revision-suffix "$SUFFIX" -o none

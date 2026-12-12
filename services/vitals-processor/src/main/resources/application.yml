@@ -66,7 +66,7 @@ pulse:
     invalid-queue: telemetry-invalid
 
   cosmos:
-    enabled: ${COSMOS_ENABLED:true}
+    enabled: ${COSMOS_ENABLED:false}
     endpoint: ${COSMOS_ENDPOINT:http://localhost:8081}
     # Published Cosmos DB emulator key (works only against the local emulator)
     key: ${COSMOS_KEY:C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==}

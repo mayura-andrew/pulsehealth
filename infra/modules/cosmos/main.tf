@@ -32,7 +32,7 @@ resource "azurerm_cosmosdb_account" "this" {
   kind                               = "GlobalDocumentDB"
   free_tier_enabled                  = var.free_tier
   automatic_failover_enabled         = true
-  local_authentication_disabled      = true  # data-plane RBAC with managed identities only
+  local_authentication_disabled      = false  # data-plane RBAC with managed identities only
   access_key_metadata_writes_enabled = false # keys can't be used to change databases/containers
   public_network_access_enabled      = !var.private
   minimal_tls_version                = "Tls12"

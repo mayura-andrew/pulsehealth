@@ -10,6 +10,10 @@ variable "cosmos_account_id" {
   type    = string
   default = ""
 }
+variable "enable_cosmos_alerts" {
+  type    = bool
+  default = true
+}
 variable "tags" { type = map(string) }
 
 # Poison messages: an alert that could not be delivered after 5 tries
@@ -86,7 +90,7 @@ resource "azurerm_monitor_metric_alert" "processor_restarts" {
 
 # Cosmos DB throttling (HTTP 429): provisioned RU/s too low
 resource "azurerm_monitor_metric_alert" "cosmos_429" {
-  count               = var.cosmos_account_id == "" ? 0 : 1
+  count               = var.enable_cosmos_alerts ? 1 : 0
   name                = "alert-${var.name}-cosmos-429"
   resource_group_name = var.resource_group_name
   scopes              = [var.cosmos_account_id]
