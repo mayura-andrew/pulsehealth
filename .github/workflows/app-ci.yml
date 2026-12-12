@@ -161,7 +161,7 @@ jobs:
           category: trivy-${{ matrix.service }}
       - name: Azure login (OIDC, no stored secret)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ACR_NAME != ''
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -183,7 +183,7 @@ jobs:
     environment: production      # add a required reviewer in repo settings for a manual gate
     steps:
       - uses: actions/checkout@v4
-      - uses: azure/login@v2
+      - uses: azure/login@v3
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
