@@ -179,6 +179,12 @@ variable "github_subject_prefix" {
   description = "Set when the repo uses GitHub's immutable OIDC subject: `gh api repos/<o>/<r>/actions/oidc/customization/sub` -> sub_claim_prefix"
 }
 
+variable "deployer_object_id" {
+  type        = string
+  default     = ""
+  description = "Entra object id of the person who runs the simulator / reads archives from a laptop (az ad signed-in-user show --query id)"
+}
+
 variable "enable_hipaa_initiative" {
   type    = bool
   default = true

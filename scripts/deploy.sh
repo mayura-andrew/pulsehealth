@@ -49,7 +49,7 @@ echo "  smoke test: $green_url"
 
 if health "$green_url" 18; then
   az containerapp ingress traffic set -g "$RG" -n "$app" --revision-weight "${new_rev}=100" -o none
-  az containerapp revision label remove -g "$RG" -n "$app" --label green --yes -o none || true
+  az containerapp revision label remove -g "$RG" -n "$app" --label green -o none || true
   echo "  green is live: 100% traffic -> $new_rev"
 else
   echo "  SMOKE TEST FAILED: deactivating $new_rev, traffic unchanged" >&2

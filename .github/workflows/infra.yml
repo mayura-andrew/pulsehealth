@@ -97,11 +97,21 @@ jobs:
           -backend-config="key=prod-${STACK}.tfstate"
           -backend-config="use_azuread_auth=true"
           -backend-config="use_oidc=true"
+      - name: Write the git-ignored tfvars from a secret
+        env:
+          TFVARS: ${{ env.STACK == 'secondary' && secrets.SECONDARY_TFVARS || secrets.PRIMARY_TFVARS }}
+        run: |
+          if [ -n "$TFVARS" ]; then printf '%s\n' "$TFVARS" > "env/${STACK}.tfvars"; fi
+          test -f "env/${STACK}.tfvars" || { echo "::error::env/${STACK}.tfvars is missing: add the ${STACK^^}_TFVARS secret"; exit 1; }
       - name: Plan
         id: plan
         run: |
+          set -o pipefail   # without it, tee hides a failed plan
           DESTROY=""; [ "$ACTION" = "destroy" ] && DESTROY="-destroy"
-          tofu plan $DESTROY -input=false -no-color -var-file="env/${STACK}.tfvars" -out=tfplan | tee plan.txt
+          # PR plans compare code with the saved state only: GitHub runners cannot reach the
+          # private endpoints (Key Vault, storage data plane). Real applies refresh fully.
+          REFRESH=""; [ "${{ github.event_name }}" = "pull_request" ] && REFRESH="-refresh=false"
+          tofu plan $DESTROY $REFRESH -input=false -no-color -var-file="env/${STACK}.tfvars" -out=tfplan | tee plan.txt
       - name: Post plan to the pull request
         if: github.event_name == 'pull_request'
         uses: actions/github-script@v7
