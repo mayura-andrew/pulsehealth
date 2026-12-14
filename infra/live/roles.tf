@@ -1,3 +1,9 @@
+locals {
+  # The person these laptop grants are for. Pinned via deployer_object_id so a plan run by the
+  # GitHub identity in CI doesn't move them to itself; empty = whoever runs tofu.
+  deployer = var.deployer_object_id != "" ? var.deployer_object_id : data.azurerm_client_config.current.object_id
+}
+
 # Least-privilege role assignments. Read this file as the access-control table
 # in the design doc: each service gets exactly the data-plane rights it uses,
 # scoped as narrowly as Azure allows (one event hub, one blob container).
@@ -27,9 +33,9 @@ locals {
     # device-simulator = a hospital gateway: send only
     "simulator-eh-send" = { principal = local.p["device-simulator"], role = "Azure Event Hubs Data Sender", scope = module.eventhubs.role_scope }
     # you, to run the simulator from your laptop with `az login`
-    "deployer-eh-send" = { principal = data.azurerm_client_config.current.object_id, role = "Azure Event Hubs Data Sender", scope = module.eventhubs.role_scope }
+    "deployer-eh-send" = { principal = local.deployer, role = "Azure Event Hubs Data Sender", scope = module.eventhubs.role_scope }
     # you, to list archive / audit files for the report (read only)
-    "deployer-blob-read" = { principal = data.azurerm_client_config.current.object_id, role = "Storage Blob Data Reader", scope = module.storage.id }
+    "deployer-blob-read" = { principal = local.deployer, role = "Storage Blob Data Reader", scope = module.storage.id }
   }
 }
 
