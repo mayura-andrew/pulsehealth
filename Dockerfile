@@ -36,7 +36,7 @@ RUN mvn -B -q dependency:copy \
 
 # ---------- stage 2: runtime ----------
 # Distroless: Google's minimal image with just a Java 21 runtime; ":nonroot" runs as uid 65532.
-FROM gcr.io/distroless/java21-debian12:nonroot
+FROM gcr.io/distroless/java21-debian13:nonroot
 WORKDIR /app
 COPY --from=build --chown=65532:65532 /app.jar /app/app.jar
 COPY --from=build --chown=65532:65532 /agent/applicationinsights-agent.jar /app/applicationinsights-agent.jar
