@@ -18,4 +18,13 @@
   </suppress>
 -->
 <suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+  <suppress until="2027-03-01">
+    <notes>False positive (CPE mismatch). CVE-2023-36414 and CVE-2023-36415 affect the Azure Identity
+           SDK (azure-identity) before 1.10.2 / 1.14.1; we ship azure-identity 1.19.0. Dependency-Check maps
+           azure-identity-extensions (its own 1.2.x version line) onto the azure_identity_sdk CPE and
+           compares 1.2.x against 1.10.2. Checked against NVD on 2026-12-14. Needs a second reviewer.</notes>
+    <packageUrl regex="true">^pkg:maven/com\.azure/azure-identity-extensions@.*$</packageUrl>
+    <cve>CVE-2023-36414</cve>
+    <cve>CVE-2023-36415</cve>
+  </suppress>
 </suppressions>
