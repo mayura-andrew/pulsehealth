@@ -182,7 +182,9 @@ jobs:
   deploy:
     name: 7 · Deploy to Container Apps
     needs: images
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ACR_NAME != ''
+    # always(): gate 2 (SonarQube) is skipped when not configured, and GitHub skips every
+    # job downstream of a skipped job unless the condition uses a status function.
+    if: always() && needs.images.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ACR_NAME != ''
     runs-on: ubuntu-latest
     environment: production      # add a required reviewer in repo settings for a manual gate
     steps:
