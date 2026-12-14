@@ -47,7 +47,7 @@ jobs:
     name: fmt · validate · tflint · Trivy IaC
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: opentofu/setup-opentofu@v1
         with:
           tofu_version: ${{ env.TOFU_VERSION }}
@@ -84,7 +84,7 @@ jobs:
       STACK: ${{ github.event.inputs.stack || 'primary' }}
       ACTION: ${{ github.event.inputs.action || 'plan' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: opentofu/setup-opentofu@v1
         with:
           tofu_version: ${{ env.TOFU_VERSION }}
