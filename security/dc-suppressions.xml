@@ -19,12 +19,22 @@
 -->
 <suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
   <suppress until="2027-03-01">
-    <notes>False positive (CPE mismatch). CVE-2023-36414 and CVE-2023-36415 affect the Azure Identity
-           SDK (azure-identity) before 1.10.2 / 1.14.1; we ship azure-identity 1.19.0. Dependency-Check maps
-           azure-identity-extensions (its own 1.2.x version line) onto the azure_identity_sdk CPE and
-           compares 1.2.x against 1.10.2. Checked against NVD on 2026-12-14. Needs a second reviewer.</notes>
-    <packageUrl regex="true">^pkg:maven/com\.azure/azure-identity-extensions@.*$</packageUrl>
+    <notes>False positive (NVD CPE range). CVE-2023-36414 and CVE-2023-36415 are fixed in the Java
+           azure-identity 1.10.2 / 1.14.1; we ship 1.19.0. NVD's range "up to 3.3.1" is the JavaScript
+           SDK's version line, and azure-identity-extensions has its own 1.x line, so both get matched.
+           Checked against NVD on 2026-12-14. Needs a second reviewer.</notes>
+    <packageUrl regex="true">^pkg:maven/com\.azure/azure-identity(-extensions)?@.*$</packageUrl>
     <cve>CVE-2023-36414</cve>
     <cve>CVE-2023-36415</cve>
+  </suppress>
+  <suppress until="2027-03-01">
+    <notes>False positive (NVD CPE range). CVE-2026-33117 is a flaw in the Key Vault Keys library's local
+           crypto path (azure-security-keyvault-keys up to 4.10.6); we ship 4.12.1, which is not flagged.
+           NVD recorded the product as the whole "azure_sdk_for_java" up to 4.10.6, so every other Azure
+           SDK jar whose own version is below 4.10.6 matches (azure-core 1.61, azure-json 1.5, ...).
+           Scoped to com.azure jars other than azure-security-keyvault-keys, so a real regression there
+           still fails the build. Checked against NVD on 2026-12-14. Needs a second reviewer.</notes>
+    <packageUrl regex="true">^pkg:maven/com\.azure(\.resourcemanager)?/(?!azure-security-keyvault-keys@).+@.*$</packageUrl>
+    <cve>CVE-2026-33117</cve>
   </suppress>
 </suppressions>
