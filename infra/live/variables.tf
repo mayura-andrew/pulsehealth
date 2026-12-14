@@ -173,6 +173,12 @@ variable "github_repository" {
   description = "owner/repo for GitHub OIDC (no secrets). Empty = skip."
 }
 
+variable "github_subject_prefix" {
+  type        = string
+  default     = ""
+  description = "Set when the repo uses GitHub's immutable OIDC subject: `gh api repos/<o>/<r>/actions/oidc/customization/sub` -> sub_claim_prefix"
+}
+
 variable "enable_hipaa_initiative" {
   type    = bool
   default = true
