@@ -28,7 +28,7 @@ A tag such as `@v0.36.0` is a **movable pointer**. A commit SHA is not.
 3. **Least-privilege workflow tokens**: every workflow declares `permissions:` explicitly.
 4. **No long-lived cloud secrets**: Azure access is OIDC, so a compromised step can't exfiltrate a
    reusable Azure key.
-5. **Base images**: build on `gcr.io/distroless/java21-debian12:nonroot`. Pinning it by digest
+5. **Base images**: build on `gcr.io/distroless/java21-debian13:nonroot`. Pinning it by digest
    (`@sha256:...`) gives reproducible builds; Dependabot's `docker` ecosystem can bump it.
 
 This makes a good viva answer to "how do you trust your security tools?"
