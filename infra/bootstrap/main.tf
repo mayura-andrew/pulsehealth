@@ -56,6 +56,11 @@ resource "azurerm_resource_group" "state" {
   tags     = var.tags
 }
 
+# Accepted risk (reviewed like security/dc-suppressions.xml): no IP allow-list, because GitHub
+# Actions runners have changing IPs and need to reach the state. Mitigations: shared keys are
+# disabled (Entra ID RBAC only), TLS 1.2+, no public blobs, and OpenTofu encrypts the state
+# client-side before upload. Scoped to this account, so other storage accounts still fail.
+#trivy:ignore:AVD-AZU-0012
 resource "azurerm_storage_account" "state" {
   name                            = "sttfstate${random_string.suffix.result}"
   resource_group_name             = azurerm_resource_group.state.name

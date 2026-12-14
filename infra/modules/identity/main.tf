@@ -10,6 +10,11 @@ variable "github_repository" {
   type        = string
   description = "owner/repo, for the OIDC trust. Empty = skip the GitHub identity."
 }
+variable "github_subject_prefix" {
+  type        = string
+  default     = ""
+  description = "OIDC sub prefix. Empty = repo:<owner>/<repo>. Repos using GitHub's immutable subject format need repo:<owner>@<id>/<repo>@<id>"
+}
 variable "tags" { type = map(string) }
 
 resource "azurerm_user_assigned_identity" "svc" {
@@ -28,12 +33,16 @@ resource "azurerm_user_assigned_identity" "github" {
   tags                = var.tags
 }
 
-# Trust tokens from: pushes to main, and jobs in the "production" environment
+locals {
+  github_sub = var.github_subject_prefix != "" ? var.github_subject_prefix : "repo:${var.github_repository}"
+}
+
+# Trust tokens from: pushes to main, jobs in the "production" environment, and pull requests
 resource "azurerm_federated_identity_credential" "github" {
   for_each = var.github_repository == "" ? {} : {
-    main       = "repo:${var.github_repository}:ref:refs/heads/main"
-    production = "repo:${var.github_repository}:environment:production"
-    pr         = "repo:${var.github_repository}:pull_request"
+    main       = "${local.github_sub}:ref:refs/heads/main"
+    production = "${local.github_sub}:environment:production"
+    pr         = "${local.github_sub}:pull_request"
   }
   name                = "github-${each.key}"
   resource_group_name = var.resource_group_name

@@ -154,9 +154,12 @@ resource "azurerm_container_app_environment" "this" {
   location                   = var.location
   resource_group_name        = var.resource_group_name
   log_analytics_workspace_id = var.log_analytics_workspace_id
-  infrastructure_subnet_id   = var.subnet_id
-  zone_redundancy_enabled    = var.zone_redundant
-  tags                       = var.tags
+  # azurerm 4.x: without this the environment is created with "azure-monitor" and no
+  # diagnostic setting, so console logs (ContainerAppConsoleLogs_CL) are dropped.
+  logs_destination         = "log-analytics"
+  infrastructure_subnet_id = var.subnet_id
+  zone_redundancy_enabled  = var.zone_redundant
+  tags                     = var.tags
 
   workload_profile {
     name                  = "Consumption"

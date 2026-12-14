@@ -47,6 +47,10 @@ resource "azurerm_network_security_group" "apps" {
   resource_group_name = var.resource_group_name
   tags                = var.tags
 
+  # Accepted risk (reviewed like security/dc-suppressions.xml): the ward dashboard is a public
+  # HTTPS endpoint, so 443 must be open to the internet. Only 443 is open; TLS only, and the
+  # dashboard sits behind Entra ID sign-in. Scoped to this rule, so new open rules still fail.
+  #trivy:ignore:AVD-AZU-0047
   security_rule {
     name                       = "allow-https-ingress"
     priority                   = 100

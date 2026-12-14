@@ -65,13 +65,14 @@ module "monitoring" {
 }
 
 module "identity" {
-  source              = "../modules/identity"
-  name                = local.name
-  location            = var.location
-  resource_group_name = azurerm_resource_group.this.name
-  services            = local.services
-  github_repository   = var.github_repository
-  tags                = local.tags
+  source                = "../modules/identity"
+  name                  = local.name
+  location              = var.location
+  resource_group_name   = azurerm_resource_group.this.name
+  services              = local.services
+  github_repository     = var.github_repository
+  github_subject_prefix = var.github_subject_prefix
+  tags                  = local.tags
 }
 
 module "eventhubs" {
