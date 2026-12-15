@@ -74,7 +74,7 @@ ACR=$(tofu output -raw acr_name)
 TAG=$(git rev-parse --short=12 HEAD)
 az acr login --name "$ACR"
 cd ../..
-for s in vitals-processor alert-service audit-archiver device-simulator; do
+for s in vitals-processor alert-service audit-archiver device-simulator patient-service; do
   docker build --build-arg SERVICE=$s -t "$ACR.azurecr.io/$s:$TAG" .
   docker push "$ACR.azurecr.io/$s:$TAG"
 done

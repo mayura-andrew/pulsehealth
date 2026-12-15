@@ -1,0 +1,35 @@
+# Copy to primary.tfvars (git-ignored) and change every line marked CHANGE.
+#   cp env/primary.tfvars.example env/primary.tfvars
+
+env      = "prod"
+role     = "primary"
+location = "centralindia" # CHANGE if your subscription does not allow this region
+
+cosmos_secondary_location = "" # single Cosmos region: primary-only deploy, saves RU cost
+address_space             = "10.10.0.0/16"
+
+private_endpoints_enabled = true
+cmk_enabled               = true
+servicebus_sku            = "Standard" # Premium costs more than student / trial credit
+acr_sku                   = "Basic"
+redis_sku                 = "Balanced_B0"
+redis_high_availability   = false # halves the Redis bill
+lock_immutability         = false # NEVER true on a student or trial subscription: it cannot be undone
+cosmos_free_tier          = true  # set false if this subscription already has a free-tier Cosmos account
+
+processor_min_replicas = 1
+simulator_enabled      = true
+simulator_devices      = 50
+log_daily_quota_gb     = 1
+
+allowed_ip_ranges = ["0.0.0.0"]            # CHANGE: your public IPv4 (`curl -s ifconfig.me`); changes when you reconnect
+alert_emails      = ["you@example.com"]    # CHANGE: where budget and alert emails go
+budget_amount     = 50
+budget_start_date = "2026-12-01T00:00:00Z" # CHANGE: first day of the CURRENT month
+
+github_repository       = "your-user/pulsehealth" # CHANGE: your fork, owner/repo
+github_subject_prefix   = ""                      # CHANGE only if `gh api repos/OWNER/REPO/actions/oidc/customization/sub` shows use_immutable_subject: then "repo:OWNER@OWNER_ID/REPO@REPO_ID"
+enable_hipaa_initiative = false                   # student and trial tenants usually can't assign it
+
+image_tag          = ""   # "" on the first apply (placeholder images); afterwards the commit tag the pipeline pushed
+deployer_object_id = ""   # CHANGE: `az ad signed-in-user show --query id -o tsv`; keeps the laptop grants on you when CI plans
