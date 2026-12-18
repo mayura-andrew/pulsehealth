@@ -40,7 +40,7 @@
     <spring-cloud-azure.version>7.5.0</spring-cloud-azure.version>
 
     <!-- Security / quality tooling -->
-    <dependency-check.version>13.0.0</dependency-check.version>
+    <dependency-check.version>13.1.0</dependency-check.version>
     <cyclonedx.version>2.9.3</cyclonedx.version>
     <sonar-maven.version>5.9.0.7382</sonar-maven.version>
     <!-- Block any dependency with a CVSS score of 7.0 (HIGH) or above -->
